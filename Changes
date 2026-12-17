@@ -1,5 +1,5 @@
 - new function chain_certificates to get the verified trust chain of the peer
-  Only available if Net::SSLeay provides get_verified_chain
+  Only available if Net::SSLeay provides get0_verified_chain
 - SECURITY: with SSL_OCSP_FULL_CHAIN ocsp_resolver used all certificates sent
   by the peer, including certificates not part of the verified chain. This
   way a server could make the client send OCSP requests to arbitrary URLs.
