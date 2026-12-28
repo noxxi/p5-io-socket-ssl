@@ -268,7 +268,7 @@ higher and L<Net::SSLeay> 1.59 or higher):
     my $client = IO::Socket::SSL->new($dst);
 
     # better yet: require checking of full chain
-    # (needs Net::SSLeay::get_verified_chain, see can_ocsp_full_chain)
+    # (needs Net::SSLeay::get0_verified_chain, see can_ocsp_full_chain)
     my $client = IO::Socket::SSL->new(
 	PeerAddr => $dst,
 	SSL_ocsp_mode => SSL_OCSP_FULL_CHAIN,
@@ -1336,7 +1336,7 @@ configuration. Note that the verified chain is used and not the certificates
 as sent by the peer, since the latter might contain additional certificates
 which are not part of the trust chain.
 
-This option requires the C<get_verified_chain> function in L<Net::SSLeay>.
+This option requires the C<get0_verified_chain> function in L<Net::SSLeay>.
 If this is not available, the creation of the SSL context will fail when
 this flag is given. To check support you might call
 C<< IO::Socket::SSL->can_ocsp_full_chain() >>.
@@ -1831,7 +1831,7 @@ should not be relied upon.
 Like with B<peer_certificates> the handles are owned internally and will only
 be valid as long as the SSL connection exists.
 
-This function depends on C<get_verified_chain> in L<Net::SSLeay> and will die
+This function depends on C<get0_verified_chain> in L<Net::SSLeay> and will die
 if this is not available.
 
 =item B<get_servername>

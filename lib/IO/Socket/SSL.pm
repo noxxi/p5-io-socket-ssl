@@ -112,7 +112,7 @@ BEGIN {
     $can_ocsp_staple = $can_ocsp
 	&& defined &Net::SSLeay::set_tlsext_status_type;
     $can_ocsp_full_chain = $can_ocsp
-	&& defined &Net::SSLeay::get_verified_chain;
+	&& defined &Net::SSLeay::get0_verified_chain;
     $can_tckt_keycb  = defined &Net::SSLeay::CTX_set_tlsext_ticket_getkey_cb
 	&& $netssleay_version >= 1.80;
     $can_pha = defined &Net::SSLeay::CTX_set_post_handshake_auth;
@@ -2028,15 +2028,15 @@ if ( defined &Net::SSLeay::get_peer_cert_chain
     }
 }
 
-if ( defined &Net::SSLeay::get_verified_chain ) {
+if ( defined &Net::SSLeay::get0_verified_chain ) {
     *chain_certificates = sub {
 	my $self = shift;
 	my $ssl = $self->_get_ssl_object || return;
-	return Net::SSLeay::get_verified_chain($ssl);
+	return Net::SSLeay::get0_verified_chain($ssl);
     }
 } else {
     *chain_certificates = sub {
-	die "chain_certificates needs Net::SSLeay::get_verified_chain";
+	die "chain_certificates needs Net::SSLeay::get0_verified_chain";
     }
 }
 
