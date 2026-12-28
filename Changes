@@ -1,3 +1,9 @@
+2.100 2026/12/28
+- Fix CVE-2026-129891 and CVE-2026-129892. Note that I severely disagree
+  with the critical/high rating currently assigned to these CVE since
+  they are related to functionality which is primarly used by the
+  maintainer (me) to update the Public Suffix list - i.e. no actual users
+  of the module should be affected.
 - new function chain_certificates to get the verified trust chain of the peer
   Only available if Net::SSLeay provides get0_verified_chain
 - SECURITY: with SSL_OCSP_FULL_CHAIN ocsp_resolver used all certificates sent
